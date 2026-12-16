@@ -1,9 +1,52 @@
 # Pruebas locales: no contactan Azure ni crean recursos reales.
 # Requiere Terraform >= 1.7.
 mock_provider "azurerm" {
+  mock_resource "azurerm_resource_group" {
+    defaults = {
+      id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-techustart-dev"
+    }
+  }
+
+  mock_resource "azurerm_virtual_network" {
+    defaults = {
+      id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-techustart-dev/providers/Microsoft.Network/virtualNetworks/vnet-techustart"
+    }
+  }
+
+  mock_resource "azurerm_subnet" {
+    defaults = {
+      id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-techustart-dev/providers/Microsoft.Network/virtualNetworks/vnet-techustart/subnets/snet-techustart"
+    }
+  }
+
   mock_resource "azurerm_public_ip" {
     defaults = {
+      id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-techustart-dev/providers/Microsoft.Network/publicIPAddresses/pip-techustart"
       ip_address = "192.0.2.10"
+    }
+  }
+
+  mock_resource "azurerm_network_security_group" {
+    defaults = {
+      id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-techustart-dev/providers/Microsoft.Network/networkSecurityGroups/nsg-techustart"
+    }
+  }
+
+  mock_resource "azurerm_network_interface" {
+    defaults = {
+      id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-techustart-dev/providers/Microsoft.Network/networkInterfaces/nic-techustart"
+    }
+  }
+
+  mock_resource "azurerm_network_interface_security_group_association" {
+    defaults = {
+      id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-techustart-dev/providers/Microsoft.Network/networkInterfaces/nic-techustart"
+    }
+  }
+
+  mock_resource "azurerm_linux_virtual_machine" {
+    defaults = {
+      id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-techustart-dev/providers/Microsoft.Compute/virtualMachines/vm-techustart"
     }
   }
 }
