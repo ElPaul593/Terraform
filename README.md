@@ -4,6 +4,27 @@ Tarea individual: Script de Terraform 15% P2.
 
 Autor: Paúl Alejandro Larrea Aguilar.
 
+## Demostración local sin suscripción de Azure (Windows PowerShell)
+
+Si no tienes una suscripción activa, puedes validar el proyecto sin coste con el proveedor simulado oficial de Terraform (requiere Terraform 1.7 o superior). Se conservan los recursos Azure reales en main.tf, pero las pruebas no crean infraestructura real.
+
+Desde el repositorio ya clonado, con la clave SSH pública generada:
+
+```powershell
+git pull --ff-only origin main
+terraform version
+terraform validate
+terraform test -verbose
+```
+
+Si aún no inicializaste el proyecto, ejecuta primero terraform init. Las pruebas verifican la región, tamaño, red, IP, seguridad, SSH, custom_data de Apache y las asociaciones de recursos. El segundo caso usa apply exclusivamente dentro del proveedor simulado, con IP de documentación 192.0.2.10. No intentes abrir esa IP: no existe un servidor real. No ejecutes terraform apply ni terraform destroy fuera de las pruebas si no tienes suscripción. El estado simulado se gestiona y limpia automáticamente.
+
+Para el video: presenta main.tf, variables.tf y scripts/install-apache.sh; muestra terraform validate y terraform test -verbose con sus resultados reales. Explica que la suscripción no está disponible y que la prueba no ejecuta Apache ni crea una VM real. Solicita a la docente que acepte la evidencia alternativa si exige despliegue real.
+
+Documentación: https://developer.hashicorp.com/terraform/language/tests/mocking
+
+Las instrucciones siguientes describen el despliegue real opcional y requieren suscripción activa.
+
 ## Arquitectura
 
 Internet → IP pública estática → NSG (solo TCP/80) → NIC → VM Ubuntu 22.04 LTS → Apache.
